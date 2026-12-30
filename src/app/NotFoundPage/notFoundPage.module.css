@@ -1,0 +1,33 @@
+.page {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--md-sys-layout-space-24);
+    box-sizing: border-box;
+    min-block-size: 100%;
+    padding-block: var(--md-sys-layout-space-24);
+    text-align: center;
+}
+
+.illustration {
+    inline-size: min(100%, calc(240 * var(--dp, 1px)));
+    block-size: auto;
+}
+
+.texts {
+    display: grid;
+    gap: var(--md-sys-layout-space-8);
+    max-inline-size: 48ch;
+    text-wrap: balance;
+}
+
+.muted {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--md-sys-layout-space-12);
+}

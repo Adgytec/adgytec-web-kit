@@ -1,0 +1,37 @@
+.page {
+    fill: var(--md-sys-color-primary-container);
+}
+
+.fold {
+    fill: var(--md-sys-color-primary);
+}
+
+.lines {
+    fill: none;
+    stroke: var(--md-sys-color-on-primary-container);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.lens {
+    fill: var(--md-sys-color-surface-container-low);
+    stroke: var(--md-sys-color-tertiary);
+    stroke-width: 10;
+}
+
+.handle {
+    stroke: var(--md-sys-color-tertiary);
+    stroke-width: 16;
+    stroke-linecap: round;
+}
+
+.mark {
+    fill: none;
+    stroke: var(--md-sys-color-tertiary);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.dot {
+    fill: var(--md-sys-color-tertiary);
+}

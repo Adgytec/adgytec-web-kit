@@ -82,6 +82,25 @@ The page for a user who is not signed in.
 
 `grid`, `glow` and `badgeShape` set the look that tells one app from another.
 
+## NotFoundPage
+
+For an address that has no page. It fills the `Scaffold`, so the navigation stays.
+
+```tsx
+<NotFoundPage
+    home={(label) => <LinkButton to="/">{label}</LinkButton>}
+    onGoBack={canGoBack ? () => router.history.back() : undefined}
+/>;
+```
+
+`home` puts the label in a link of the app's router. Leave `onGoBack` out when there is no page of the app to go back to.
+
+With TanStack Router, give it a route for every other address, `_authenticated/$.tsx`, so that the layout of the app shows around it.
+
+## PageFrame
+
+The name of the app with the content in the middle, for a user who is not signed in. `SignInPage` has it already; put it around `NotFoundPage`.
+
 ## SettingsSheet and SettingsTabs
 
 The side sheet with the theme and the language.

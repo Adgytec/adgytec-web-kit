@@ -1,6 +1,7 @@
 import {
     Button,
     IconButton,
+    LinkButton,
     Navigation,
     NavigationLink,
     NavigationSection,
@@ -11,6 +12,7 @@ import { Link } from "react-aria-components";
 import {
     AccountMenu,
     Breadcrumbs,
+    NotFoundPage,
     PaneHost,
     Scaffold,
     SettingsSheet,
@@ -89,6 +91,8 @@ export function AppPreview() {
         );
     }
 
+    const isKnown = path === "#home" || path === "#blogs";
+
     return (
         <Scaffold
             appName="Adgytec Preview"
@@ -130,20 +134,33 @@ export function AppPreview() {
                 </UserAvatarMenu>,
             ]}
         >
-            <Breadcrumbs
-                steps={[
-                    {
-                        id: "home",
-                        label: "Home",
-                        link: (label) => <Link href="#home">{label}</Link>,
-                    },
-                    { id: "space", label: "A step without a page" },
-                    { id: "page", label: path },
-                ]}
-            />
-            <p role="status">{error}</p>
-            <Button onPress={() => setPane("first")}>Open pane</Button>
-            <div style={{ blockSize: 2000 }} />
+            {isKnown ? (
+                <>
+                    <Breadcrumbs
+                        steps={[
+                            {
+                                id: "home",
+                                label: "Home",
+                                link: (label) => (
+                                    <Link href="#home">{label}</Link>
+                                ),
+                            },
+                            { id: "space", label: "A step without a page" },
+                            { id: "page", label: path },
+                        ]}
+                    />
+                    <p role="status">{error}</p>
+                    <Button onPress={() => setPane("first")}>Open pane</Button>
+                    <div style={{ blockSize: 2000 }} />
+                </>
+            ) : (
+                <NotFoundPage
+                    home={(label) => (
+                        <LinkButton href="#home">{label}</LinkButton>
+                    )}
+                    onGoBack={() => history.back()}
+                />
+            )}
             <PaneHost value={pane} onClose={() => setPane(undefined)}>
                 {(value) => (
                     <SidePane

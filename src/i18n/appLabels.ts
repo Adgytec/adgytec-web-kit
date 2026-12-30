@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type {
     AccountMenuLabels,
     LanguageChoice,
+    NotFoundPageLabels,
     ScaffoldLabels,
     SettingsLabels,
     SignInPageLabels,
@@ -52,6 +53,17 @@ export function useSignInPageLabels(): SignInPageLabels {
         eyebrow: "signIn.eyebrow",
         note: "signIn.note",
         signIn: "signIn.button",
+    });
+}
+
+/** For `NotFoundPage`. */
+export function useNotFoundPageLabels(): NotFoundPageLabels {
+    const { t } = useTranslation("common/app");
+    return readLabels(t, {
+        title: "notFound.title",
+        description: "notFound.description",
+        home: "notFound.home",
+        goBack: "notFound.goBack",
     });
 }
 
