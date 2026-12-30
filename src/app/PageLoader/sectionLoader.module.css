@@ -1,0 +1,9 @@
+.loader {
+    display: grid;
+    flex: 1;
+    place-content: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--md-sys-layout-space-24);
+}

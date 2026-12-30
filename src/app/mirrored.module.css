@@ -1,0 +1,4 @@
+/* An icon with a direction, such as an arrow that leaves to the end. */
+.mirrored:dir(rtl) svg {
+    scale: -1 1;
+}

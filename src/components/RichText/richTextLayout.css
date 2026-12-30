@@ -1,0 +1,35 @@
+/* The layout of groups, with `utils/richTextLayout.ts`. */
+[data-group] {
+    gap: var(--md-sys-layout-space-16);
+    inline-size: 100%;
+}
+
+[data-group="stack"] {
+    display: flex;
+    flex-direction: column;
+
+    > * {
+        inline-size: var(--child-width, auto);
+    }
+}
+
+/* columns of the child width, never narrower than is readable */
+[data-group="grid"] {
+    display: grid;
+    /* unless the group says otherwise */
+    align-items: center;
+    /* less the gap, so that halves fit side by side */
+    --column: calc(var(--child-width, 33%) - var(--md-sys-layout-space-16));
+    grid-template-columns: repeat(
+            auto-fill,
+            minmax(
+                min(100%, max(var(--column), calc(200 * var(--dp, 1px)))),
+                1fr
+            )
+        );
+
+    > * {
+        align-self: var(--self-vertical, auto);
+        min-inline-size: 0;
+    }
+}

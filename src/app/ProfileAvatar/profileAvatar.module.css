@@ -1,0 +1,23 @@
+.avatar-shape {
+    --md-shape-color: var(--md-sys-color-primary-container);
+    inline-size: calc(104 * var(--dp, 1px));
+    block-size: calc(104 * var(--dp, 1px));
+    flex-shrink: 0;
+    color: var(--md-sys-color-on-primary-container);
+}
+
+.avatar-image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-fallback {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    color: var(--md-sys-color-on-primary-container);
+    user-select: none;
+}

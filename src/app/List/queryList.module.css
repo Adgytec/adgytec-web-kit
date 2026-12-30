@@ -1,0 +1,18 @@
+.list {
+    --md-list-item-background: var(--md-sys-color-surface-container);
+
+    /*
+     * The virtualizer wraps each item in a div with its own inline z-index, so
+     * the focus ring is hidden by the next item. Lift the focused item's wrapper.
+     */
+    & div:has(> [data-list-item][data-focus-visible]) {
+        /* biome-ignore lint/complexity/noImportantStyles: Override the virtualizer's inline z-index. */
+        z-index: 1 !important;
+    }
+}
+
+.load-more-indicator {
+    display: flex;
+    justify-content: center;
+    padding: var(--md-sys-layout-space-12);
+}

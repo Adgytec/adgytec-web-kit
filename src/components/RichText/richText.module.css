@@ -1,0 +1,206 @@
+.rich-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-layout-space-16);
+}
+
+.rich-text {
+    overflow-wrap: anywhere;
+
+    :where(p, h2, h3, h4, h5, ul, ol, figure, blockquote, pre, hr) {
+        margin: 0;
+    }
+
+    :where(img) {
+        max-inline-size: 100%;
+        display: block;
+    }
+
+    :where(blockquote) {
+        padding-inline-start: var(--md-sys-layout-space-16);
+        border-inline-start: calc(4 * var(--dp, 1px)) solid
+            var(--md-sys-color-outline-variant);
+    }
+
+    :where(figcaption, caption) {
+        color: var(--md-sys-color-on-surface-variant);
+    }
+
+    /* code reads from left to right in every language */
+    :where(pre, code) {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+
+    :where(pre) {
+        overflow-x: auto;
+        padding: var(--md-sys-layout-space-16);
+        background-color: var(--md-sys-color-surface-container);
+        border-radius: var(--md-sys-shape-corner-radius-medium);
+    }
+
+    /* names the language above the code */
+    :where(pre)[data-language-name]::before {
+        content: attr(data-language-name);
+        display: block;
+        margin-block-end: var(--md-sys-layout-space-8);
+        color: var(--md-sys-color-on-surface-variant);
+        font-family: var(--md-sys-typescale-label-medium-font);
+        font-size: var(--md-sys-typescale-label-medium-size);
+        line-height: var(--md-sys-typescale-label-medium-line-height);
+        user-select: none;
+    }
+
+    :where(a) {
+        color: var(--md-sys-color-primary);
+    }
+
+    :where(table) {
+        /* collapsed borders have no rounded corners */
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-radius-medium);
+        inline-size: 100%;
+    }
+
+    /* columns are as wide as their headers, and wide tables scroll */
+    :where(th) {
+        white-space: nowrap;
+        background-color: var(--md-sys-color-surface-container);
+    }
+
+    /* every second row, not counting the header, which is among them in the editor */
+    :where(tr:nth-child(even of :has(> td)) > td) {
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    :where(tbody > tr:last-child > :first-child) {
+        border-end-start-radius: calc(
+            var(--md-sys-shape-corner-radius-medium) -
+            1px
+        );
+    }
+
+    :where(tbody > tr:last-child > :last-child) {
+        border-end-end-radius: calc(
+            var(--md-sys-shape-corner-radius-medium) -
+            1px
+        );
+    }
+
+    /* inside the border of the table */
+    :where(tr:first-child > th:first-child) {
+        border-start-start-radius: calc(
+            var(--md-sys-shape-corner-radius-medium) -
+            1px
+        );
+    }
+
+    :where(tr:first-child > th:last-child) {
+        border-start-end-radius: calc(
+            var(--md-sys-shape-corner-radius-medium) -
+            1px
+        );
+    }
+
+    :where(td) > * {
+        contain: inline-size;
+    }
+
+    :where(th, td) {
+        border: 0 solid var(--md-sys-color-outline-variant);
+        border-block-end-width: 1px;
+        border-inline-end-width: 1px;
+        min-inline-size: calc(96 * var(--dp, 1px));
+        padding: var(--md-sys-layout-space-8);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    /* the edges are drawn by the table */
+    :where(th, td):last-child {
+        border-inline-end-width: 0;
+    }
+
+    :where(tbody > tr:last-child > *) {
+        border-block-end-width: 0;
+    }
+}
+
+.dots,
+.rich-text hr[data-divider="dots"] {
+    border: none;
+    text-align: center;
+
+    &::before {
+        content: "\2022 \2022 \2022";
+    }
+}
+
+.media {
+    display: grid;
+    gap: var(--md-sys-layout-space-8);
+
+    /* as wide as its image, for the caption to be below the middle of it */
+    &[data-media="image"]:not([data-sized]) {
+        inline-size: fit-content;
+        max-inline-size: 100%;
+    }
+
+    img {
+        border-radius: var(--md-sys-shape-corner-radius-large-increased);
+    }
+
+    &[data-media="embed"]:not([data-sized]) {
+        inline-size: 100%;
+    }
+
+    iframe {
+        display: block;
+        inline-size: 100%;
+        aspect-ratio: 16 / 9;
+        border: none;
+        border-radius: var(--md-sys-shape-corner-radius-large-increased);
+    }
+
+    iframe[data-pdf] {
+        block-size: min(calc(1000 * var(--dp, 1px)), 80vh);
+        aspect-ratio: auto;
+    }
+
+    &[data-sized] img {
+        inline-size: 100%;
+    }
+
+    /* side by side, images fill their columns */
+    [data-group="grid"] &[data-media="image"] {
+        inline-size: auto;
+
+        img {
+            inline-size: 100%;
+        }
+    }
+
+    /* what is in a cell does not say how wide it is */
+    td > &[data-media="image"]:not([data-sized]) {
+        inline-size: auto;
+    }
+
+    figcaption {
+        /* a long one wraps instead of making it wider */
+        contain: inline-size;
+        text-align: center;
+    }
+}
+
+.card {
+    display: block;
+    padding: var(--md-sys-layout-space-16);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-radius-medium);
+}
+
+.table-box {
+    overflow-x: auto;
+}

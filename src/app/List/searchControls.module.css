@@ -1,0 +1,10 @@
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--md-sys-layout-space-12);
+}
+
+.search-field {
+    flex: 1 1 calc(240 * var(--dp, 1px));
+}

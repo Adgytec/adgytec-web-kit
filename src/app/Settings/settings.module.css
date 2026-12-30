@@ -1,0 +1,9 @@
+.panel {
+    display: grid;
+    gap: var(--md-sys-layout-space-16);
+}
+
+.item {
+    display: grid;
+    gap: var(--md-sys-layout-space-8);
+}

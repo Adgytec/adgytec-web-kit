@@ -1,0 +1,44 @@
+.scaffold {
+    position: fixed;
+    inset: 0;
+    display: flex;
+}
+
+.pane {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.app-bar {
+    z-index: 2;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    overflow: auto;
+    padding: var(--md-sys-layout-window-size-compact-margin);
+
+    @media (min-width: 37.5rem) {
+        padding: var(--md-sys-layout-window-size-medium-margin);
+    }
+}
+
+.pane-loader {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.nav {
+    display: grid;
+    grid-template-rows: 1fr;
+    flex-shrink: 0;
+    background-color: var(--md-sys-color-surface-container-low);
+    border-inline-end: var(--md-sys-shape-border-width-thin) solid
+        var(--md-sys-color-outline-variant);
+}
