@@ -41,7 +41,7 @@ export default defineConfig({
                 // 1️⃣ Auto-discovered entries (components + root index)
                 globSync([
                     "src/components/**/index.ts",
-                    "src/{app,auth,forms,i18n,upload}/**/index.ts",
+                    "src/{app,auth,forms,i18n,upload,utils}/**/index.ts",
                     "src/index.ts",
                 ]).map((file) => [
                     // entry name: remove `src/` and extension
