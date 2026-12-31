@@ -1,0 +1,141 @@
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+    border-radius: var(--md-sys-shape-corner-radius-extra-large);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: var(--md-sys-shape-border-width-thin) solid
+        var(--md-sys-color-outline-variant);
+
+    /* the picture at the side instead of on top, and always as tall as the card */
+    @container (inline-size >= 600px) {
+        grid-template-columns:
+            clamp(calc(280 * var(--dp, 1px)), 45%, calc(400 * var(--dp, 1px)))
+            minmax(0, 1fr);
+        grid-template-rows: calc(320 * var(--dp, 1px));
+    }
+}
+
+.picture {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    /* stretched, its height would also make it wider in Firefox */
+    align-self: start;
+    inline-size: 100%;
+    max-block-size: calc(360 * var(--dp, 1px));
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+
+    /* the corners inside the card; the card rounds the others */
+    overflow: clip;
+    border-end-start-radius: var(--md-sys-shape-corner-radius-small);
+    border-end-end-radius: var(--md-sys-shape-corner-radius-small);
+
+    @container (inline-size >= 600px) {
+        aspect-ratio: auto;
+        align-self: stretch;
+        max-block-size: none;
+        border-end-start-radius: 0;
+        border-start-end-radius: var(--md-sys-shape-corner-radius-small);
+    }
+}
+
+.photo {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.initial {
+    place-self: center;
+    font-size: calc(112 * var(--dp, 1px));
+    line-height: 1;
+    user-select: none;
+}
+
+.name {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: var(--md-sys-layout-space-24);
+
+    /* readable on light and dark photos alike, in both themes */
+    .photo ~ & {
+        padding-block-start: var(--md-sys-layout-space-64);
+        color: white;
+        background-image: linear-gradient(
+            to top,
+            rgb(0 0 0 / 75%),
+            rgb(0 0 0 / 50%) 50%,
+            transparent
+        );
+    }
+}
+
+.name-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-sys-layout-space-8);
+    padding: var(--md-sys-layout-space-24);
+    min-inline-size: 0;
+    min-block-size: 0;
+}
+
+/* what the text leaves free next to the picture */
+.about-rest {
+    display: none;
+
+    @container (inline-size >= 600px) {
+        container: about-rest / size;
+        display: grid;
+        flex: 1 1 0;
+        min-block-size: 0;
+        place-items: center;
+    }
+
+    & > svg {
+        display: none;
+        max-inline-size: 100%;
+        block-size: min(100%, calc(156 * var(--dp, 1px)));
+
+        /* too small to look good otherwise */
+        @container about-rest (block-size >= 90px) {
+            display: block;
+        }
+    }
+}
+
+.about-empty {
+    align-items: center;
+    justify-content: center;
+    gap: var(--md-sys-layout-space-16);
+
+    /* below the picture there is nothing to show then */
+    &[data-only-decoration] {
+        @container (inline-size < 600px) {
+            display: none;
+        }
+    }
+}
+
+/* fills the side of the picture, there is no empty side below it */
+.illustration {
+    display: none;
+
+    @container (inline-size >= 600px) {
+        display: block;
+        inline-size: min(100%, calc(260 * var(--dp, 1px)));
+    }
+}

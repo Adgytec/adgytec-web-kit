@@ -36,6 +36,31 @@ Loads what a pane edits first, and shows in the pane that it loads, failed or wa
 
 `query` is a query of TanStack Query, or anything with the same fields.
 
+## ProfilePictureCard
+
+The picture of a user, with a dialog to upload another one and a question before it is removed. Belongs in an `EditProfileLayout` of `/app`. The app saves it: `onUpload(file, onProgress)` and `onRemove()` return a promise, and when it fails the error shows in a snackbar. Without `onUpload` a picture can only be removed. Pictures can be up to 10 MB.
+
+## ProfileDetailsCard
+
+The name, date of birth and bio of a user, to edit. It checks them as the API does, saves with `onSubmit` and shows the errors. `onCancel` shows a button to cancel in place of the one that discards the changes, for a pane, and `onSaved` is called after it is saved.
+
+```tsx
+<EditProfileLayout>
+    <ProfilePictureCard
+        name={user.name}
+        email={user.email}
+        picture={user.profile}
+        onUpload={uploadPicture}
+        onRemove={removePicture}
+    />
+    <ProfileDetailsCard
+        profile={user}
+        isPending={mutation.isPending}
+        onSubmit={(details) => mutation.mutateAsync(details)}
+    />
+</EditProfileLayout>;
+```
+
 ## Form
 
 The form on its own. `action` gets the `FormData`, and `fieldValidationErrors` show under the fields with those names. `useFormFieldError` keeps them. The texts are those of `common/errors/forms`.
@@ -46,3 +71,5 @@ The form on its own. `action` gets the `FormData`, and `fieldValidationErrors` s
 - `<ErrorMessage error={error} actionErrors={actionErrors} />` is the text of an error, for example for the `renderError` of a `QueryList`.
 
 `actionErrors` are the errors that only an endpoint has: their `schema`, and `render` for their text. All others have a text in `common/errors/base`.
+
+`permission-denied` and `limit-reached` show the readable label of the permission or constraint beside its key: the label comes from `common/permissions` or `common/constraints` by its code, and the text is the one with the `_labelled` context. Without a label only the key is shown.

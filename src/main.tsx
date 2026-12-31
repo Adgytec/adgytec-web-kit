@@ -12,6 +12,7 @@ import { AppPreview } from "./preview/AppPreview";
 import { FormsPreview } from "./preview/FormsPreview";
 import { ListsPreview } from "./preview/ListsPreview";
 import { Preview } from "./preview/Preview";
+import { ProfilePreview } from "./preview/ProfilePreview";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("missing root element");
@@ -24,6 +25,7 @@ function page(): ReactNode {
     if (params.has("app")) return <AppPreview />;
     if (params.has("lists")) return <ListsPreview />;
     if (params.has("forms")) return <FormsPreview />;
+    if (params.has("profile")) return <ProfilePreview />;
     return <Preview />;
 }
 

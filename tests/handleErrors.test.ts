@@ -16,7 +16,15 @@ await i18n.use(initReactI18next).init({
             "common/errors/base": {
                 "network-error": "No network.",
                 "unexpected-error": "Something went wrong.",
+                "permission-denied": "No {{permissionKey}}.",
+                "permission-denied_labelled":
+                    "No {{label}} ({{permissionKey}}).",
+                "limit-reached": "{{constraintKey}}: {{limit}}.",
+                "limit-reached_labelled":
+                    "{{label}} ({{constraintKey}}): {{limit}}.",
             },
+            "common/permissions": { "list-blogs": "List blogs" },
+            "common/constraints": { "max-blogs": "Maximum blogs" },
         },
     },
 });
@@ -59,6 +67,33 @@ describe("handleErrors", () => {
         );
         assert.equal(snackbarOf(new Error("x")), "Something went wrong.");
         assert.equal(snackbarOf("x"), "Something went wrong.");
+    });
+
+    it("shows the label of a permission or constraint beside its key", () => {
+        const denied = (permissionCode: string) =>
+            new ApplicationError("permission-denied", {
+                permissionKey: "blogs:list",
+                permissionCode,
+            });
+        const limit = (constraintCode: string) =>
+            new ApplicationError("limit-reached", {
+                constraintKey: "blogs:max:blogs",
+                constraintCode,
+                limit: 5,
+                currentValue: 5,
+            });
+
+        assert.equal(
+            snackbarOf(denied("list-blogs")),
+            "No List blogs (blogs:list)."
+        );
+        assert.equal(
+            snackbarOf(limit("max-blogs")),
+            "Maximum blogs (blogs:max:blogs): 5."
+        );
+        // without a label only the key
+        assert.equal(snackbarOf(denied("unknown")), "No blogs:list.");
+        assert.equal(snackbarOf(limit("unknown")), "blogs:max:blogs: 5.");
     });
 
     it("gives the errors of fields to the form, without a snackbar", () => {

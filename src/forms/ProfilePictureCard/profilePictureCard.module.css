@@ -1,0 +1,98 @@
+.picture-card {
+    grid-template-rows: auto 1fr;
+}
+
+.picture-body {
+    display: flex;
+    gap: var(--md-sys-layout-space-24);
+
+    @container (inline-size >= 750px) {
+        flex-direction: column;
+    }
+}
+
+.picture {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: var(--md-sys-layout-space-16);
+
+    /* alone in the card, so the picture fills it */
+    @container (inline-size < 380px) {
+        flex: 1 1 0;
+
+        & > .picture-frame {
+            inline-size: 100%;
+
+            & > :first-child {
+                inline-size: 100%;
+                block-size: auto;
+                min-block-size: 0;
+            }
+        }
+    }
+}
+
+.picture-frame {
+    display: grid;
+
+    /* larger here than where the picture is only shown */
+    & > :first-child {
+        inline-size: calc(200 * var(--dp, 1px));
+        block-size: calc(200 * var(--dp, 1px));
+    }
+}
+
+/* takes the room that is left, without asking for any */
+.picture-illustration {
+    position: relative;
+    flex: 1 1 0;
+    max-inline-size: calc(320 * var(--dp, 1px));
+    margin-inline-start: auto;
+
+    & > svg {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+    }
+
+    /* no room next to the picture */
+    @container (inline-size < 380px) {
+        display: none;
+    }
+
+    @container (inline-size >= 750px) {
+        inline-size: 100%;
+        min-block-size: calc(64 * var(--dp, 1px));
+    }
+}
+
+/* upright while there is little room next to the picture */
+.illustration-vertical {
+    @container (inline-size >= 520px) {
+        display: none;
+    }
+}
+
+.illustration-horizontal {
+    @container (inline-size < 520px) {
+        display: none;
+    }
+}
+
+.dialog-picture {
+    display: grid;
+    justify-items: center;
+    gap: var(--md-sys-layout-space-16);
+    /* the dialog cuts off what sticks out, like the focus ring of the button */
+    padding-block: var(--md-sys-layout-space-8);
+}
+
+.dialog-control {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    /* as tall as the button, also while the progress shows */
+    min-block-size: calc(40 * var(--dp, 1px));
+}

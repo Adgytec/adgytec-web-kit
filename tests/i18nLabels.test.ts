@@ -63,12 +63,17 @@ describe("label hooks", () => {
         });
     });
 
-    it("give the player its quality", async () => {
+    it("give the player its texts and its quality", async () => {
         const { player } = await call(useRichTextLabels, {
             "common/content": {
-                player: { auto: "Auto", autoQuality: "Auto ({{quality}})" },
+                player: {
+                    unmute: "Réactiver le son",
+                    auto: "Auto",
+                    autoQuality: "Auto ({{quality}})",
+                },
             },
         });
+        assert.equal(player?.unmute, "Réactiver le son");
         assert.equal(player?.auto, "Auto");
         assert.equal(player?.autoQuality?.("720p"), "Auto (720p)");
 

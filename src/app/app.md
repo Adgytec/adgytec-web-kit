@@ -166,3 +166,30 @@ Asks before an action that is hard to undo. It stays open while `isPending`.
 ## ProfileAvatar
 
 The picture of a user in a Material 3 shape, or the initial of the name or email. Every user has a shape of their own, from `userID`, unless `shape` is given.
+
+## Profile
+
+What a user is shown with, on a page or in a pane. It follows the width it is given: the picture is above the text, or beside it from 600px.
+
+```tsx
+<ProfileLayout
+    hero={
+        <ProfileHero
+            name={user.name}
+            picture={user.profile}
+            about={user.about}
+            headingLevel={3}
+        />
+    }
+>
+    <ProfileCard icon={UserRound} title="Personal details" headingLevel={3}>
+        <ProfileRows>
+            <ProfileRow label="E-mail">{user.email}</ProfileRow>
+        </ProfileRows>
+    </ProfileCard>
+</ProfileLayout>;
+```
+
+`emptyAbout` of `ProfileHero` shows where there is no text, such as a button to add it.
+
+To edit it, `EditProfileLayout` holds the `ProfilePictureCard` and the `ProfileDetailsCard` of `/forms`, side by side from 750px.

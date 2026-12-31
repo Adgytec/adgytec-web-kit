@@ -66,6 +66,7 @@ export default defineConfig({
             external: [
                 "@adgytec/adgytec-web-ui-components",
                 "@adgytec/adgytec-web-utils",
+                "@internationalized/date",
                 "@material/material-color-utilities",
                 "clsx",
                 "hls.js",

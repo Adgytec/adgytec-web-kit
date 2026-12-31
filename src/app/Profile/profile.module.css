@@ -1,0 +1,88 @@
+.layout {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--md-sys-layout-space-24);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, calc(360 * var(--dp, 1px))), 1fr)
+        );
+    gap: var(--md-sys-layout-space-24);
+}
+
+.card {
+    display: grid;
+    align-content: start;
+    gap: var(--md-sys-layout-space-16);
+    padding: var(--md-sys-layout-space-24);
+    border-radius: var(--md-sys-shape-corner-radius-extra-large);
+    background-color: var(--md-sys-color-surface-container-low);
+    border: var(--md-sys-shape-border-width-thin) solid
+        var(--md-sys-color-outline-variant);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--md-sys-layout-space-12);
+}
+
+.card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--md-sys-layout-space-8);
+    border-radius: var(--md-sys-shape-corner-radius-medium);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+}
+
+.rows {
+    display: grid;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-sys-layout-space-4) var(--md-sys-layout-space-16);
+    min-block-size: var(--md-sys-layout-space-48);
+}
+
+.row-label {
+    color: var(--md-sys-color-on-surface-variant);
+    overflow-wrap: anywhere;
+}
+
+.row:not(:last-child) {
+    border-block-end: var(--md-sys-shape-border-width-thin) solid
+        var(--md-sys-color-outline-variant);
+}
+
+.row-value {
+    overflow-wrap: anywhere;
+}
+
+.sections {
+    display: grid;
+    gap: var(--md-sys-layout-space-24);
+
+    /* fields need a little more room below the heading */
+    & > .card {
+        gap: var(--md-sys-layout-space-20);
+    }
+
+    /* side by side, and equally tall */
+    @container (inline-size >= 750px) {
+        grid-template-columns: auto minmax(0, 1fr);
+
+        & > :only-child {
+            grid-column: 1 / -1;
+        }
+    }
+}

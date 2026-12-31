@@ -6,6 +6,19 @@ import { readLabels } from "./readLabels";
 
 function playerLabels(t: TFunction): HlsVideoLabels {
     const labels: HlsVideoLabels = readLabels(t, {
+        play: "player.play",
+        pause: "player.pause",
+        replay: "player.replay",
+        retry: "player.retry",
+        mute: "player.mute",
+        unmute: "player.unmute",
+        seek: "player.seek",
+        elapsed: "player.elapsed",
+        duration: "player.duration",
+        volume: "player.volume",
+        loading: "player.loading",
+        error: "player.error",
+        fullScreen: "player.fullScreen",
         settings: "player.settings",
         playbackRate: "player.speed",
         quality: "player.quality",
@@ -17,7 +30,7 @@ function playerLabels(t: TFunction): HlsVideoLabels {
     return labels;
 }
 
-/** For `HlsVideo`. */
+/** For `HlsVideo`, and the `controlLabels` of `AudioPlayer` and `VideoPlayer`. */
 export function useHlsVideoLabels(): HlsVideoLabels {
     const { t } = useTranslation("common/content");
     return playerLabels(t);

@@ -42,6 +42,14 @@ function ContentSwitch({
                 key={contentKey}
                 nodeRef={node}
                 onExited={() => refs.current.delete(contentKey)}
+                // The focused element may have gone with the old content, and
+                // Escape and Tab should go on from the pane.
+                onEntered={() => {
+                    if (document.activeElement !== document.body) return;
+                    node.current
+                        ?.closest<HTMLElement>("[tabindex='-1']")
+                        ?.focus({ preventScroll: true });
+                }}
                 // Waits for whatever CSS transitions run, which is none with
                 // reduced motion.
                 addEndListener={(done: () => void) => {

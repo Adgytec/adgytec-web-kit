@@ -1,0 +1,28 @@
+.sky {
+    fill: var(--md-sys-color-secondary-container);
+}
+
+.sun {
+    fill: var(--md-sys-color-tertiary);
+}
+
+.hill-back {
+    fill: var(--md-sys-color-primary-container);
+}
+
+.hill-front {
+    fill: var(--md-sys-color-primary);
+}
+
+/* keeps the photos apart where they overlap */
+.edge {
+    fill: var(--md-sys-color-surface-container-low);
+}
+
+.wall {
+    fill: var(--md-sys-color-primary-container);
+}
+
+.person {
+    fill: var(--md-sys-color-on-primary-container);
+}

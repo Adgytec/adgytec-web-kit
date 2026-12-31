@@ -1,0 +1,56 @@
+.about {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--md-sys-layout-space-4);
+    min-inline-size: 0;
+    min-block-size: 0;
+}
+
+/* lines the text of the button up with the text above it */
+.about-action {
+    margin-inline-start: calc(-1 * var(--md-sys-layout-space-12));
+}
+
+.about-text {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+
+    /* scrolls next to the picture, with the scrollbar at the edge */
+    @container (inline-size >= 600px) {
+        inline-size: 100%;
+        /* whole lines, as many as fit next to the picture */
+        max-block-size: 9lh;
+        padding-inline-end: var(--md-sys-layout-space-12);
+        overflow-y: auto;
+
+        /* a little lighter where the text goes on */
+        --_fade-before: black;
+        --_fade-after: black;
+        mask-image: linear-gradient(
+            to bottom,
+            var(--_fade-before),
+            black var(--md-sys-layout-space-24),
+            black calc(100% - var(--md-sys-layout-space-24)),
+            var(--_fade-after)
+        );
+
+        &[data-more-before] {
+            --_fade-before: rgb(0 0 0 / 35%);
+        }
+
+        &[data-more-after] {
+            --_fade-after: rgb(0 0 0 / 35%);
+        }
+    }
+}
+
+.about-text-short {
+    @container (inline-size < 600px) {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+    }
+}

@@ -1,0 +1,30 @@
+.form {
+    display: grid;
+    gap: var(--md-sys-layout-space-16);
+}
+
+.name-and-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--md-sys-layout-space-16);
+}
+
+.name-field {
+    flex: 1 1 calc(240 * var(--dp, 1px));
+    min-inline-size: 0;
+}
+
+/* its group is inline, which would sit lower than the other fields */
+.date-field {
+    display: grid;
+    /* keeps its own width */
+    justify-items: start;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--md-sys-layout-space-8);
+}

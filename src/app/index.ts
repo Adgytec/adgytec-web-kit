@@ -5,6 +5,7 @@ export * from "./NotFoundPage";
 export * from "./PageFrame";
 export * from "./PageLoader";
 export * from "./Pane";
+export * from "./Profile";
 export * from "./ProfileAvatar";
 export * from "./Scaffold";
 export * from "./Settings";
