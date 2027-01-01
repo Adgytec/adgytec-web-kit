@@ -25,6 +25,8 @@ export interface FormPaneProps<
     isPending: boolean;
     onSubmit: (data: z.infer<TSchema>) => Promise<unknown>;
     actionErrors?: ActionErrors<TError> | undefined;
+    /** Shown at the other end of the bar with the submit button, such as a button to delete. */
+    secondaryAction?: ReactNode;
     children: ReactNode;
 }
 
@@ -38,6 +40,7 @@ export function FormPane<TSchema extends z.ZodType, TError extends z.ZodType>({
     isPending,
     onSubmit,
     actionErrors,
+    secondaryAction,
     children,
 }: FormPaneProps<TSchema, TError>) {
     const snackbarQueue = useSnackbarQueue();
@@ -82,14 +85,21 @@ export function FormPane<TSchema extends z.ZodType, TError extends z.ZodType>({
             title={title}
             closeLabel={closeLabel}
             actions={
-                <Button
-                    type="submit"
-                    form={formId}
-                    color="filled"
-                    isPending={isPending}
-                >
-                    {submitLabel}
-                </Button>
+                <>
+                    <Button
+                        type="submit"
+                        form={formId}
+                        color="filled"
+                        isPending={isPending}
+                    >
+                        {submitLabel}
+                    </Button>
+                    {secondaryAction && (
+                        <div className={clsx(styles["secondary-action"])}>
+                            {secondaryAction}
+                        </div>
+                    )}
+                </>
             }
         >
             <Form

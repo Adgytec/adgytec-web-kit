@@ -59,7 +59,7 @@
     }
 }
 
-/* Full page: a dialog over the window, sliding in. */
+/* Full page: a dialog over the window, sliding in once its content is drawn. */
 .overlay {
     position: fixed;
     inset: 0;
@@ -75,13 +75,14 @@
         --pane-from: -100%;
     }
 
-    &[data-entering],
+    &:not([data-drawn]),
     &[data-exiting] {
         translate: var(--pane-from, 100%);
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        transition: translate var(--md-sys-motion-expressive-fast-effects)
-            var(--md-sys-motion-expressive-fast-effects-duration);
+        /* without the overshoot of the expressive motion, which would show the page behind */
+        transition: translate var(--md-sys-motion-standard-fast-spatial)
+            var(--md-sys-motion-standard-fast-spatial-duration);
     }
 }

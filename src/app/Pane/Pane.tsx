@@ -8,6 +8,7 @@ import {
     useId,
     useMemo,
     useRef,
+    useState,
 } from "react";
 import { FocusScope } from "react-aria";
 import {
@@ -170,6 +171,25 @@ function FocusOnOpen({
     return null;
 }
 
+/**
+ * Tells when what it is mounted with has been drawn once. The time of a
+ * transition runs on while the browser draws a lot of content, so one that
+ * starts before that is over before it can be seen.
+ */
+function ReportDrawn({ onChange }: { onChange: (isDrawn: boolean) => void }) {
+    useEffect(() => {
+        // the first callback still comes before that frame is drawn
+        let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => onChange(true));
+        });
+        return () => {
+            cancelAnimationFrame(frame);
+            onChange(false);
+        };
+    }, [onChange]);
+    return null;
+}
+
 function FullPagePane({
     isOpen,
     onOpenChange,
@@ -181,6 +201,7 @@ function FullPagePane({
     ...rest
 }: SideProps & Pick<PaneProps, "dialogProps">) {
     const { isKeyboardDismissDisabled, ...dialog } = dialogProps ?? {};
+    const [isDrawn, setIsDrawn] = useState(false);
 
     return (
         <ModalOverlay
@@ -189,7 +210,11 @@ function FullPagePane({
             onOpenChange={onOpenChange}
             isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         >
-            <Modal className={clsx(styles["modal"])}>
+            <Modal
+                className={clsx(styles["modal"])}
+                data-drawn={isDrawn || undefined}
+            >
+                <ReportDrawn onChange={setIsDrawn} />
                 <Dialog {...rest} {...dialog} ref={ref}>
                     {children}
                 </Dialog>

@@ -3,3 +3,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--md-sys-layout-space-16);
 }
+
+.secondary-action {
+    margin-inline-start: auto;
+}
