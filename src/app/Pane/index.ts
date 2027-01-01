@@ -1,3 +1,4 @@
+export * from "./DialogHost";
 export * from "./hostContext";
 export * from "./Pane";
 export * from "./PaneHost";

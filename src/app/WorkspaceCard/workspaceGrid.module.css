@@ -1,0 +1,14 @@
+/* The cards bring the space between the columns, and the outer half of it is cut off here. */
+.grid {
+    margin-block-start: calc(-1 * var(--md-sys-layout-space-16));
+    margin-inline: calc(-1 * var(--md-sys-layout-space-8));
+
+    /*
+     * The virtualizer wraps each card in a div with its own inline z-index, so
+     * the focus ring is hidden by the next card. Lift the focused card's wrapper.
+     */
+    & div:has(> [data-focus-visible]) {
+        /* biome-ignore lint/complexity/noImportantStyles: Override the virtualizer's inline z-index. */
+        z-index: 1 !important;
+    }
+}

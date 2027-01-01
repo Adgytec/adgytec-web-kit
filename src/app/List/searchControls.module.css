@@ -1,8 +1,18 @@
+.controls-container {
+    container-type: inline-size;
+}
+
 .controls {
     display: flex;
     flex-wrap: wrap;
     align-items: end;
     gap: var(--md-sys-layout-space-12);
+
+    /* one below the other, each as wide as the page */
+    @container (inline-size < 32rem) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .search-field {

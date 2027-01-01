@@ -5,11 +5,12 @@ import {
     Divider,
     Icon,
     ModalOverlay,
+    SnackbarQueueContext,
     typography,
 } from "@adgytec/adgytec-web-ui-components";
 import clsx from "clsx";
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useContext, useEffect } from "react";
 import { Heading } from "react-aria-components";
 import styles from "./confirmSheet.module.css";
 
@@ -42,16 +43,24 @@ export function ConfirmSheet({
     onConfirm: () => void;
     onClose: () => void;
 }) {
+    const snackbarQueue = useContext(SnackbarQueueContext);
+
+    // a snackbar would cover the buttons of the sheet
+    useEffect(() => {
+        if (isOpen) snackbarQueue?.clear();
+    }, [isOpen, snackbarQueue]);
+
     return (
         <ModalOverlay
             isDismissable={!isPending}
+            isKeyboardDismissDisabled={isPending}
             isOpen={isOpen}
             onOpenChange={(open) => {
                 if (!open && !isPending) onClose();
             }}
         >
             <BottomSheetModal layout="detached">
-                <BottomSheet>
+                <BottomSheet role="alertdialog">
                     <div className={clsx(styles["sheet-content"])}>
                         <div className={clsx(styles["sheet-header"])}>
                             <span

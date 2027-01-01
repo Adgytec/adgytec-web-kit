@@ -64,6 +64,10 @@ A pane beside the page, or a full page where there is no room. The app keeps wha
 
 `useClosePane` closes the pane from inside it. `Scaffold` has the `PanePortal` that panes need. Without a scaffold, put one around the page. `Pane` is the pane without a look.
 
+### DialogHost
+
+`DialogHost` takes the place of `PaneHost` where the page should keep its width, such as beside a grid of cards. The content stays the same and shows in a centered dialog, with the close button beside the actions, or with `frame="side"` in a detached side sheet at the end of the window. `isDismissable` lets a press outside close it; leave it out where input would be lost.
+
 ## SignInPage
 
 The page for a user who is not signed in.
@@ -159,9 +163,46 @@ A loader in the middle of the page, and one in the middle of its container.
 - `ListLoadingState`, `ListErrorState` and `ListEmptyState` are those three on their own.
 - `SearchControls` is a search box with a sort order. `DebouncedSearchField` and `OptionSelect` are its parts.
 
+## WorkspaceGrid and WorkspaceCard
+
+The workspaces as cards, in as many columns as fit in the width they are given.
+
+```tsx
+const WorkspaceCardLink = createLink(WorkspaceCard);
+
+<WorkspaceGrid query={query} label="Workspaces">
+    {workspaces.map(({ id, name, description, cover, createdAt }) => (
+        <WorkspaceCardLink
+            key={id}
+            id={id}
+            to="/workspaces/$workspaceID"
+            params={{ workspaceID: id }}
+            name={name}
+            description={description}
+            coverURL={cover?.image?.medium ?? cover?.url}
+            created={formatDate(createdAt)}
+        />
+    ))}
+</WorkspaceGrid>;
+```
+
+`createLink` is the one of TanStack Router; with another router, pass an `href`. `query` is the one of `QueryList`, and loads more while the page scrolls. `WorkspaceCardPreview` shows a card outside of a grid, such as beside the form that creates the workspace.
+
+## FloatingAction
+
+A floating button in the bottom corner of a page, shown only where the page is narrower than 30rem. It goes last in the page.
+
+```tsx
+<FloatingAction>
+    <FloatingActionButton icon={Plus} size="small" tooltip="New space" />
+</FloatingAction>;
+```
+
+The same action is a button beside the title where the page is wider.
+
 ## ConfirmSheet
 
-Asks before an action that is hard to undo. It stays open while `isPending`.
+Asks before an action that is hard to undo. It stays open while `isPending`. Snackbars are cleared when it opens, as they would cover its buttons.
 
 ## ProfileAvatar
 

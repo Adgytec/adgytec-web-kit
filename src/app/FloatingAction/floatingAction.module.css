@@ -1,0 +1,53 @@
+/* As wide as the page. Without a height it takes no room, nor the gap above it. */
+.container {
+    container-type: inline-size;
+    anchor-name: --floating-action-page;
+    margin-block-start: calc(-1 * var(--md-sys-layout-space-24));
+}
+
+.space {
+    display: none;
+
+    @container (inline-size < 30rem) {
+        display: block;
+        block-size: var(--md-sys-layout-space-72);
+    }
+}
+
+/*
+ * In the corner of the page, which is not that of the window when a pane is
+ * open beside it.
+ */
+.action {
+    position: fixed;
+    z-index: 1;
+    position-anchor: --floating-action-page;
+    /* also while the end of the page, which it is anchored to, is out of view */
+    position-visibility: always;
+    inset-block-end: var(--md-sys-layout-window-size-compact-margin);
+    inset-inline-end: var(--md-sys-layout-window-size-compact-margin);
+    /* only the button itself, not the room around it */
+    pointer-events: none;
+
+    @supports (inset-inline-end: anchor(end)) {
+        inset-inline-end: anchor(end);
+    }
+
+    transition: translate var(--md-sys-motion-standard-fast-spatial)
+        var(--md-sys-motion-standard-fast-spatial-duration);
+
+    @media (prefers-reduced-motion) {
+        transition: none;
+    }
+
+    & button {
+        pointer-events: auto;
+    }
+}
+
+/* above a snackbar, which takes the same place */
+:global(body:has([role="region"] > * [role="alertdialog"])) {
+    & .action {
+        translate: 0 calc(-1 * var(--md-sys-layout-space-72));
+    }
+}

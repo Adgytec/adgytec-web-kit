@@ -1,0 +1,67 @@
+.card {
+    --md-card-background: var(--md-sys-color-surface-container-low);
+    --md-card-shape: var(--md-sys-shape-corner-radius-large);
+
+    display: grid;
+    align-content: start;
+    box-sizing: border-box;
+    /* as tall as the other cards of its row */
+    block-size: 100%;
+    margin-inline: var(--md-sys-layout-space-8);
+}
+
+/* looks like the outlined card of the grid */
+.preview {
+    --md-card-shape: var(--md-sys-shape-corner-radius-large);
+
+    border: var(--md-sys-shape-border-width-thin) solid
+        var(--md-sys-color-outline-variant);
+    border-radius: var(--md-card-shape);
+    background-color: var(--md-sys-color-surface-container-low);
+}
+
+.cover {
+    --_shape: calc(
+        var(--md-card-shape) -
+        var(--md-sys-shape-border-width-thin)
+    );
+
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-start-start-radius: var(--_shape);
+    border-start-end-radius: var(--_shape);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+
+    img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 0;
+        object-fit: cover;
+    }
+}
+
+.texts {
+    display: grid;
+    gap: var(--md-sys-layout-space-4);
+    padding: var(--md-sys-layout-space-16);
+}
+
+/* two lines, then "…" */
+.name,
+.description {
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.description,
+.date {
+    color: var(--md-sys-color-on-surface-variant);
+}

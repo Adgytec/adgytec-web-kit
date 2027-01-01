@@ -1,5 +1,6 @@
 export * from "./Breadcrumbs";
 export * from "./ConfirmSheet";
+export * from "./FloatingAction";
 export * from "./List";
 export * from "./NotFoundPage";
 export * from "./PageFrame";
@@ -11,3 +12,4 @@ export * from "./Scaffold";
 export * from "./Settings";
 export * from "./SignInPage";
 export * from "./UserAvatarMenu";
+export * from "./WorkspaceCard";

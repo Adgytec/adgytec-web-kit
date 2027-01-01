@@ -1,18 +1,21 @@
 import {
+    ActionDialog,
     AppBar,
     AppBarAction,
     AppBarHeadline,
     AppBarState,
+    Button,
     IconButton,
+    SideSheet,
     typography,
     useAppBarState,
 } from "@adgytec/adgytec-web-ui-components";
 import clsx from "clsx";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import { Fragment, type ReactNode, use, useEffect } from "react";
 import { useLocale } from "react-aria";
 import { Heading } from "react-aria-components";
-import { useClosePane } from "./hostContext";
+import { PaneHostContext } from "./hostContext";
 import styles from "./paneFrame.module.css";
 import { usePanePortal } from "./portalContext";
 
@@ -40,7 +43,8 @@ function Body({ children }: { children: ReactNode }) {
 
 /**
  * Content of a `PaneHost`: a Material 3 standard side sheet beside the page,
- * or, without room for that, a full page with its own app bar.
+ * or, without room for that, a full page with its own app bar. In a
+ * `DialogHost` it is a centered dialog or a detached side sheet.
  */
 export function SidePane({
     title,
@@ -55,8 +59,42 @@ export function SidePane({
     children: ReactNode;
 }) {
     const { isCompact } = usePanePortal();
-    const close = useClosePane();
+    const { close, frame } = use(PaneHostContext);
     const isRTL = useLocale().direction === "rtl";
+
+    if (frame === "side") {
+        return (
+            <SideSheet
+                headline={title}
+                closeAriaLabel={closeLabel}
+                actions={
+                    actions
+                        ? [<Fragment key="actions">{actions}</Fragment>]
+                        : undefined
+                }
+            >
+                {children}
+            </SideSheet>
+        );
+    }
+
+    if (frame === "center") {
+        return (
+            <ActionDialog
+                // up to the largest width of a dialog; a class would replace the library's own
+                style={{ inlineSize: "100%" }}
+                heading={title}
+                actions={[
+                    <Button key="close" color="text" onPress={close}>
+                        {closeLabel}
+                    </Button>,
+                    <Fragment key="actions">{actions}</Fragment>,
+                ]}
+            >
+                {children}
+            </ActionDialog>
+        );
+    }
 
     return (
         <AppBarState>

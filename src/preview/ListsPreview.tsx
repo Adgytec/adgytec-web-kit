@@ -15,6 +15,9 @@ import {
     QueryList,
     queryListClassName,
     SearchControls,
+    WorkspaceCard,
+    WorkspaceCardPreview,
+    WorkspaceGrid,
 } from "../app";
 
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 800));
@@ -67,6 +70,28 @@ export function ListsPreview() {
                     Delete
                 </Button>
             </div>
+
+            <WorkspaceGrid
+                label="Workspaces"
+                query={{ ...query, hasNextPage: false }}
+            >
+                {["Acme", "Northwind Traders", "Blue Harbor Studio"].map(
+                    (name, index) => (
+                        <WorkspaceCard
+                            key={name}
+                            id={name}
+                            href={`#${index}`}
+                            name={name}
+                            description={index ? null : "Everything we build."}
+                            created="Created Oct 20, 2026"
+                        />
+                    )
+                )}
+            </WorkspaceGrid>
+            <WorkspaceCardPreview
+                name="New workspace"
+                created="Created today"
+            />
 
             <SearchControls
                 search={search}
